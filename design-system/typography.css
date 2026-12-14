@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Helix Typography — Self-Hosted OFL Families
+   No remote Google Fonts requests (local-first & strict CSP compatible).
+
+   In helixapp/app (Electron + Vite), import the already-installed packages:
+     import "@fontsource-variable/figtree";
+     import "@fontsource-variable/source-serif-4";
+     import "@fontsource-variable/jetbrains-mono";
+
+   In helixapp/web (Go PWA without bundler), copy the variable .woff2 files
+   into web/fonts/ and uncomment the @font-face declarations below.
+   ========================================================================== */
+
+/*
+@font-face {
+  font-family: "Figtree Variable";
+  src: url("../fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4 Variable";
+  src: url("../fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 300 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4 Variable";
+  src: url("../fonts/source-serif-4-latin-opsz-italic.woff2") format("woff2");
+  font-weight: 300 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+.t-micro {
+  font-family: var(--font-ui);
+  font-size: var(--text-micro);
+  line-height: var(--leading-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: var(--weight-medium);
+}
+
+.t-small {
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.t-body {
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.t-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+  font-weight: var(--weight-medium);
+}
+
+.t-title {
+  font-family: var(--font-ui);
+  font-size: var(--text-title);
+  line-height: var(--leading-title);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.015em;
+}
+
+.t-heading {
+  font-family: var(--font-ui);
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.025em;
+}
+
+.t-numeral {
+  font-family: var(--font-ui);
+  font-size: var(--text-numeral);
+  line-height: var(--leading-numeral);
+  font-weight: var(--weight-light);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+/* Long-form academic prose (theses, papers, reading notes) */
+.helix-prose {
+  font-family: var(--font-text);
+  font-size: var(--text-editor);
+  line-height: var(--leading-editor);
+  max-width: var(--measure-editor);
+  color: var(--color-text);
+  font-optical-sizing: auto;
+}
+
+.helix-prose p {
+  margin: 0 0 var(--space-4);
+}
+
+.helix-prose blockquote {
+  margin: var(--space-5) 0;
+  padding: var(--space-2) 0 var(--space-2) var(--space-5);
+  border-left: 2px solid var(--color-accent);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* Inline ABNT citation token & wikilink */
+.helix-cite {
+  font-family: var(--font-ui);
+  font-size: 0.8em;
+  font-weight: var(--weight-medium);
+  color: var(--color-accent-text);
+  background: var(--color-accent-bg);
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.helix-wikilink {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.helix-code,
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+code {
+  font-size: 0.875em;
+  background: var(--color-fill-1);
+  color: var(--color-text);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+pre {
+  font-size: var(--text-small);
+  line-height: 1.55;
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  overflow-x: auto;
+  margin: 0;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+}

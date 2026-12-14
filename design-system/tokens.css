@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Helix Design System — Soft UI v0.1 Tokens
+   Drop-in compatible with derossimolina/helixapp/design/tokens.css
+
+   Theme selection:
+     - Default (:root) is Light.
+     - Explicit theme: set data-theme="light" or data-theme="dark" on <html>.
+     - System preference: follows @media (prefers-color-scheme: dark) whenever
+       data-theme="light" is not explicitly set.
+
+   Design constraints:
+     Soft UI, warm greys, calm and precise.
+     Never: generic SaaS gradients, colorful blobs, heavy neumorphism.
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --color-canvas: #e4e1dc;
+  --color-surface: #f2f0ed;
+  --color-panel: #e9e6e2;
+  --color-raised: #f8f7f5;
+  --color-fill-1: #e6e3de;
+  --color-fill-2: #dcd8d2;
+
+  /* Text */
+  --color-text: #1e1f22;
+  --color-text-muted: #48494d;
+  --color-text-placeholder: #5f6064;
+  --color-text-disabled: #9a9a9d;
+
+  /* Primary actions & graphite rail */
+  --color-primary: #2a2d34;
+  --color-primary-hover: #3a3e47;
+  --color-primary-pressed: #1d1f24;
+  --color-on-dark: #f2f0ed;
+  --color-on-dark-muted: #a9abb1;
+  --color-rail: #2a2d34;
+  --color-rail-hover: #ffffff14;
+  --color-rail-selected: #ffffff24;
+  --color-on-rail: #f2f0ed;
+  --color-on-rail-muted: #a9abb1;
+
+  /* Single accent — mint */
+  --color-accent: #2fae7f;
+  --color-accent-text: #18684c;
+  --color-accent-bg: #d8efe3;
+
+  /* Semantic states */
+  --color-danger: #c2412d;
+  --color-danger-bg: #f7e4df;
+  --color-danger-text: #9c3020;
+  --color-warn-bg: #f4ead2;
+  --color-warn-text: #7a5410;
+  --color-focus: #2a2d34;
+  --color-overlay: #1e1f2266;
+
+  /* Borders, translucent surface & editorial hatch */
+  --color-border: #1e1f221a;
+  --color-border-hover: #1e1f2238;
+  --color-divider: #1e1f2212;
+  --color-edge-highlight: #ffffffb3;
+  --glass-bg: #f4f2efb8;
+  --glass-blur: blur(22px) saturate(140%);
+  --hatch: repeating-linear-gradient(
+    135deg,
+    #1e1f220d 0 1px,
+    transparent 1px 7px
+  );
+
+  /* Brand mark tokens */
+  --brand-mark-strand: #2a2d34;
+  --brand-mark-ribbon: #2fae7f;
+  --brand-wordmark: #1e1f22;
+  --brand-tile-bg: #2a2d34;
+  --brand-tile-strand: #f2f0ed;
+  --brand-tile-ribbon: #2fae7f;
+
+  /* Shadows */
+  --shadow: 0 1px 2px #1e1f2214, 0 4px 14px #1e1f2212;
+  --shadow-strong: 0 2px 6px #1e1f221a, 0 24px 60px #1e1f2229;
+
+  /* Typography (self-hosted, OFL via @fontsource-variable/*) */
+  --font-ui: "Figtree Variable", "Figtree", "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-text: "Source Serif 4 Variable", "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Type scale */
+  --text-micro: 11px;
+  --leading-micro: 14px;
+  --text-small: 13px;
+  --leading-small: 18px;
+  --text-body: 15px;
+  --leading-body: 22px;
+  --text-label: 16px;
+  --leading-label: 22px;
+  --text-title: 22px;
+  --leading-title: 28px;
+  --text-heading: 30px;
+  --leading-heading: 36px;
+  --text-numeral: 64px;
+  --leading-numeral: 64px;
+  --text-editor: 18px;
+  --leading-editor: 30px;
+  --measure-editor: 70ch;
+
+  /* Font weights */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-full: 999px;
+
+  /* Layout */
+  --width-rail: 64px;
+  --width-sidebar: 300px;
+  --width-sidepanel: 320px;
+  --width-content-max: 1100px;
+  --height-titlebar: 44px;
+  --target-min: 36px;
+
+  /* Iconography */
+  --icon-size-sm: 16px;
+  --icon-size-md: 20px;
+  --icon-size-lg: 24px;
+  --icon-stroke: 1;
+
+  /* Motion */
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-medium: 350ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Dark theme — explicit attribute */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --color-canvas: #121314;
+  --color-surface: #1b1c1e;
+  --color-panel: #202124;
+  --color-raised: #34353a;
+  --color-fill-1: #25262a;
+  --color-fill-2: #2f3035;
+
+  /* Text */
+  --color-text: #ecebe8;
+  --color-text-muted: #b3b4b8;
+  --color-text-placeholder: #9a9ba0;
+  --color-text-disabled: #606166;
+
+  /* Primary inverted & rail */
+  --color-primary: #ecebe8;
+  --color-primary-hover: #f8f7f5;     /* extended dark hover */
+  --color-primary-pressed: #d8d6d1;   /* extended dark pressed */
+  --color-on-dark: #1b1c1e;
+  --color-on-dark-muted: #606166;
+  --color-rail: #0e0f10;
+  --color-rail-hover: #ffffff14;
+  --color-rail-selected: #ffffff22;
+  --color-on-rail: #ecebe8;
+  --color-on-rail-muted: #9a9ba0;
+
+  /* Single accent — mint */
+  --color-accent: #4cc897;
+  --color-accent-text: #6fd3a8;
+  --color-accent-bg: #173a2c;
+
+  /* Semantic states (extended dark equivalents verified WCAG AA >= 4.5:1) */
+  --color-danger: #e26d5a;
+  --color-danger-bg: #3b1e1a;
+  --color-danger-text: #f3a496;
+  --color-warn-bg: #352a15;
+  --color-warn-text: #e8c47a;
+  --color-focus: #ecebe8;
+  --color-overlay: #00000080;
+
+  /* Borders, translucent surface & editorial hatch */
+  --color-border: #ffffff17;
+  --color-border-hover: #ffffff30;
+  --color-divider: #ffffff0f;
+  --color-edge-highlight: #ffffff1a;
+  --glass-bg: #202124c2;
+  --hatch: repeating-linear-gradient(
+    135deg,
+    #ffffff0d 0 1px,
+    transparent 1px 7px
+  );
+
+  /* Brand mark tokens */
+  --brand-mark-strand: #ecebe8;
+  --brand-mark-ribbon: #4cc897;
+  --brand-wordmark: #ecebe8;
+  --brand-tile-bg: #202124;
+  --brand-tile-strand: #ecebe8;
+  --brand-tile-ribbon: #4cc897;
+
+  /* Shadows */
+  --shadow: 0 1px 2px #00000059, 0 4px 14px #00000040;
+  --shadow-strong: 0 2px 6px #00000066, 0 24px 60px #00000080;
+}
+
+/* Dark theme — automatic prefers-color-scheme fallback */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --color-canvas: #121314;
+    --color-surface: #1b1c1e;
+    --color-panel: #202124;
+    --color-raised: #34353a;
+    --color-fill-1: #25262a;
+    --color-fill-2: #2f3035;
+
+    --color-text: #ecebe8;
+    --color-text-muted: #b3b4b8;
+    --color-text-placeholder: #9a9ba0;
+    --color-text-disabled: #606166;
+
+    --color-primary: #ecebe8;
+    --color-primary-hover: #f8f7f5;
+    --color-primary-pressed: #d8d6d1;
+    --color-on-dark: #1b1c1e;
+    --color-on-dark-muted: #606166;
+    --color-rail: #0e0f10;
+    --color-rail-hover: #ffffff14;
+    --color-rail-selected: #ffffff22;
+    --color-on-rail: #ecebe8;
+    --color-on-rail-muted: #9a9ba0;
+
+    --color-accent: #4cc897;
+    --color-accent-text: #6fd3a8;
+    --color-accent-bg: #173a2c;
+
+    --color-danger: #e26d5a;
+    --color-danger-bg: #3b1e1a;
+    --color-danger-text: #f3a496;
+    --color-warn-bg: #352a15;
+    --color-warn-text: #e8c47a;
+    --color-focus: #ecebe8;
+    --color-overlay: #00000080;
+
+    --color-border: #ffffff17;
+    --color-border-hover: #ffffff30;
+    --color-divider: #ffffff0f;
+    --color-edge-highlight: #ffffff1a;
+    --glass-bg: #202124c2;
+    --hatch: repeating-linear-gradient(
+      135deg,
+      #ffffff0d 0 1px,
+      transparent 1px 7px
+    );
+
+    --brand-mark-strand: #ecebe8;
+    --brand-mark-ribbon: #4cc897;
+    --brand-wordmark: #ecebe8;
+    --brand-tile-bg: #202124;
+    --brand-tile-strand: #ecebe8;
+    --brand-tile-ribbon: #4cc897;
+
+    --shadow: 0 1px 2px #00000059, 0 4px 14px #00000040;
+    --shadow-strong: 0 2px 6px #00000066, 0 24px 60px #00000080;
+  }
+}

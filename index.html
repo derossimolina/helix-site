@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:; form-action 'self' https:; base-uri 'none';">
+  <title>Helix — Notas acadêmicas em Markdown, escrita à mão e agentes de IA locais</title>
+  <meta name="description" content="Helix é um aplicativo local-first de notas acadêmicas em arquivos Markdown que pertencem a você, com escrita à mão, referências e agentes de IA via MCP no seu computador.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://helix.derossi.dev/">
+  <meta property="og:title" content="Helix — Notas acadêmicas que são suas">
+  <meta property="og:description" content="Markdown, escrita à mão, referências bibliográficas e agentes de IA locais via MCP. Em desenvolvimento por derossi.dev.">
+  <!-- PLACEHOLDER: substituir pela imagem Open Graph definitiva (1200x630) -->
+  <meta property="og:image" content="https://helix.derossi.dev/og-placeholder.png">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="stylesheet" href="./design-system/tokens.css">
+  <link rel="stylesheet" href="./design-system/typography.css">
+  <link rel="stylesheet" href="./design-system/base.css">
+  <link rel="stylesheet" href="./design-system/components.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo" data-i18n="skip">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="brand" href="#topo" aria-label="Helix">
+        <img class="brand-mark" src="./brand/helix-mark-adaptive.svg" alt="" width="20" height="25">
+        <span>Helix</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal" data-i18n-aria="nav.aria">
+        <a href="#principios" data-i18n="nav.principles">Princípios</a>
+        <a href="#recursos" data-i18n="nav.features">Recursos</a>
+        <a href="#agentes" data-i18n="nav.agents">Agentes</a>
+        <a href="#seguranca" data-i18n="nav.security">Segurança</a>
+        <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      </nav>
+
+      <div class="segmented lang-switch" role="group" aria-label="Idioma" data-i18n-aria="lang.aria">
+        <button class="seg-btn" type="button" data-set-lang="pt-BR" aria-pressed="true">PT</button>
+        <button class="seg-btn" type="button" data-set-lang="en-GB" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1. Hero -->
+    <section id="topo" class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="badge badge-active">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">Alpha em 20/12/2026 · Arch Linux</span>
+          </div>
+
+          <p class="t-micro hero-kicker">Helix</p>
+          <h1 class="hero-title" data-i18n="hero.title">Notas acadêmicas que são suas: Markdown, escrita à mão e agentes de IA no seu computador.</h1>
+          <p class="hero-subline" data-i18n="hero.subline">Um caderno local-first para teses, artigos e notas de leitura. Seus textos ficam em arquivos Markdown no seu disco, sem conta obrigatória e sem aprisionamento. Cite Bachelard, 1957, p. 26 em ABNT com um atalho.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#beta" data-i18n="hero.ctaPrimary">Quero testar o beta</a>
+            <a class="btn btn-outline btn-lg" href="#roadmap" data-i18n="hero.ctaSecondary">Ver o roadmap</a>
+          </div>
+        </div>
+
+        <figure class="mockup-figure">
+          <figcaption class="sr-only" data-i18n="mockup.alt">Ilustração da janela do aplicativo Helix: barra lateral escura com ícones à esquerda, lista de notas da tese e da biblioteca ao centro, e painel de leitura à direita exibindo a contagem de palavras da tese (48.210) e um trecho em fonte serifada com um wikilink sublinhado em verde-menta.</figcaption>
+
+          <div class="shell shell--mockup" aria-hidden="true">
+            <div class="rail">
+              <div class="rail-logo">
+                <img src="./brand/helix-icon-rail.svg" alt="" width="28" height="28">
+              </div>
+              <span class="rail-btn is-selected">
+                <svg viewBox="0 0 24 24"><path d="M6 3.5h8.5L19 8v12.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"/><path d="M14.5 3.5V8H19"/><path d="M8.5 12h7"/><path d="M8.5 15.5h5"/></svg>
+              </span>
+              <span class="rail-btn">
+                <svg viewBox="0 0 24 24"><path d="M4.5 5.5A2 2 0 0 1 6.5 3.5H12v16H6.5a2 2 0 0 0-2 2Z"/><path d="M19.5 5.5a2 2 0 0 0-2-2H12v16h5.5a2 2 0 0 1 2 2Z"/></svg>
+              </span>
+              <span class="rail-btn">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.25 4.25"/></svg>
+              </span>
+              <span class="rail-btn">
+                <svg viewBox="0 0 24 24"><path d="M10.2 13.8a3.8 3.8 0 0 1 0-5.4l2.4-2.4a3.8 3.8 0 0 1 5.4 5.4l-1.3 1.3"/><path d="M13.8 10.2a3.8 3.8 0 0 1 0 5.4l-2.4 2.4a3.8 3.8 0 0 1-5.4-5.4l1.3-1.3"/></svg>
+              </span>
+              <span class="rail-label">HELIX VAULT</span>
+            </div>
+
+            <div class="sidebar">
+              <div class="search mockup-search">
+                <span class="mockup-search-left">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.25 4.25"/></svg>
+                  <span data-i18n="mockup.search">Buscar notas</span>
+                </span>
+                <kbd>Ctrl K</kbd>
+              </div>
+
+              <div>
+                <p class="section-label" data-i18n="mockup.groupThesis">Tese</p>
+                <ul class="item-list mockup-note-list">
+                  <li class="list-item mockup-list-item">
+                    <span class="list-item-title" data-i18n="mockup.note1">Capítulo 1 · Introdução</span>
+                    <span class="note-count">12</span>
+                  </li>
+                  <li class="list-item mockup-list-item is-active">
+                    <span class="list-item-title" data-i18n="mockup.note2">Capítulo 2 · Espaço vivido</span>
+                    <span class="note-count">4</span>
+                  </li>
+                  <li class="list-item mockup-list-item">
+                    <span class="list-item-title" data-i18n="mockup.note3">Capítulo 3 · Método</span>
+                    <span class="note-count">7</span>
+                  </li>
+                  <li class="list-item mockup-list-item is-pending">
+                    <span class="list-item-title" data-i18n="mockup.note4">Anotação manuscrita (pendente)</span>
+                    <span class="note-count">1</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <p class="section-label" data-i18n="mockup.groupLibrary">Biblioteca</p>
+                <ul class="item-list mockup-note-list">
+                  <li class="list-item mockup-list-item">
+                    <span class="list-item-title">@bachelard1957</span>
+                    <span class="note-count">26</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="sidebar-archived" data-i18n="mockup.archived">Arquivados</div>
+            </div>
+
+            <div class="main">
+              <div class="tabbar mockup-tabbar">
+                <span class="tab is-active mockup-tab-path" data-i18n="mockup.path">tese / capitulo-2-espaco-vivido.md</span>
+                <span class="mockup-saved" data-i18n="mockup.saved">Salvo localmente · Markdown</span>
+              </div>
+
+              <div class="mockup-workspace">
+                <div class="card mockup-metric-card">
+                  <p class="t-micro" data-i18n="mockup.metricLabel">Palavras na tese</p>
+                  <div class="metric-row">
+                    <span class="t-numeral" data-i18n="mockup.metricNum">48.210</span>
+                    <span class="badge badge-active" data-i18n="mockup.metricDelta">↑ 1.204 hoje</span>
+                  </div>
+                </div>
+
+                <div class="helix-prose mockup-prose">
+                  <p>
+                    <span data-i18n="mockup.proseStart">A casa abriga o devaneio, como em </span><span class="helix-wikilink" data-i18n="mockup.wikilink">Capítulo 2 · Espaço vivido</span><span data-i18n="mockup.proseMid">. A leitura de </span><span class="helix-cite">[@bachelard1957, p. 26]</span><span data-i18n="mockup.proseEnd"> sustenta a passagem das anotações manuscritas para o texto final em ABNT.</span>
+                  </p>
+                </div>
+
+                <div class="mockup-footer-bar">
+                  <span data-i18n="mockup.backlinks">4 backlinks · histórico de versões ativo</span>
+                  <span class="badge badge-active" data-i18n="mockup.mcpTag">MCP · somente leitura</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Three Principles -->
+    <section id="principios" class="page-section" aria-labelledby="principios-titulo">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="principles.eyebrow">Princípios</p>
+          <h2 id="principios-titulo" class="section-title" data-i18n="principles.title">Feito para pesquisa de longo prazo</h2>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle-card">
+            <div class="principle-icon" aria-hidden="true">
+              <svg class="helix-icon" viewBox="0 0 24 24"><path d="M6 3.5h8.5L19 8v12.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"/><path d="M14.5 3.5V8H19"/><path d="M8.5 12h7"/><path d="M8.5 15.5h5"/></svg>
+            </div>
+            <h3 data-i18n="principles.p1Title">Arquivos que são seus</h3>
+            <p data-i18n="principles.p1Body">Suas notas ficam em uma pasta de arquivos Markdown no seu computador, sem conta obrigatória e funcionando offline.</p>
+          </article>
+
+          <article class="principle-card">
+            <div class="principle-icon" aria-hidden="true">
+              <svg class="helix-icon" viewBox="0 0 24 24"><path d="M16.8 4.2a2.1 2.1 0 0 1 3 3L9.4 17.6 5 19l1.4-4.4Z"/><path d="m14.2 6.8 3 3"/><path d="M4.5 20.5h15"/></svg>
+            </div>
+            <h3 data-i18n="principles.p2Title">Escrita acadêmica</h3>
+            <p data-i18n="principles.p2Body">Feito para teses, artigos e fichamentos: links entre notas, referências, citações em ABNT e escrita à mão lado a lado.</p>
+          </article>
+
+          <article class="principle-card">
+            <div class="principle-icon" aria-hidden="true">
+              <svg class="helix-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 9.5 11.2 12l-2.7 2.5"/><path d="M12.75 14.5h3"/></svg>
+            </div>
+            <h3 data-i18n="principles.p3Title">IA nos seus termos</h3>
+            <p data-i18n="principles.p3Body">Agentes rodam na sua máquina via MCP, em modo somente leitura por padrão, com cada acesso registrado e notas protegidas fora de alcance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Features by Status -->
+    <section id="recursos" class="page-section" aria-labelledby="recursos-titulo">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="features.eyebrow">Recursos e status</p>
+          <h2 id="recursos-titulo" class="section-title" data-i18n="features.title">O que existe agora e o que vem depois</h2>
+          <p class="section-lead" data-i18n="features.lead">O Helix está em desenvolvimento inicial. Cada recurso abaixo indica com clareza em qual etapa será entregue.</p>
+        </div>
+
+        <div class="status-grid">
+          <article class="status-column status-column--alpha">
+            <div class="status-column-head">
+              <span class="badge badge-active" data-i18n="features.alphaPill">Disponível no alpha</span>
+              <span class="status-meta" data-i18n="features.alphaMeta">Dez 2026 · Arch Linux</span>
+            </div>
+            <ul class="feature-list">
+              <li data-i18n="features.a1">Notas em Markdown com <code>[[wikilinks]]</code> e backlinks.</li>
+              <li data-i18n="features.a2">Busca de texto completo em todo o vault.</li>
+              <li data-i18n="features.a3">Escrita à mão com caneta stylus (sensível à pressão), salva junto da nota.</li>
+              <li data-i18n="features.a4">Foto de página manuscrita para texto (OCR), com provedores locais ou em nuvem à sua escolha.</li>
+              <li data-i18n="features.a5">Histórico de versões para cada nota.</li>
+              <li data-i18n="features.a6">Agentes de IA no seu computador via MCP (Claude Code, Claude Desktop, Codex, OpenCode e Gemini CLI), somente leitura por padrão e com registro de cada acesso.</li>
+              <li data-i18n="features.a7">Aplicativo desktop para Arch Linux.</li>
+            </ul>
+          </article>
+
+          <article class="status-column">
+            <div class="status-column-head">
+              <span class="badge badge-neutral" data-i18n="features.betaPill">No beta</span>
+              <span class="status-meta" data-i18n="features.betaMeta">Fev 2027 · v0.1.0</span>
+            </div>
+            <ul class="feature-list">
+              <li data-i18n="features.b1">Seu vault em arquivos Markdown puros, legíveis diretamente pelo Obsidian.</li>
+              <li data-i18n="features.b2">Gerenciador de referências dentro do vault: adicione por DOI, ISBN, arXiv, PubMed ou BibTeX; cite com <code>[@citekey, p. 26]</code>; ABNT (padrão), APA, Chicago e Vancouver; importação do Zotero.</li>
+              <li data-i18n="features.b3">Criptografia ponta a ponta opcional por pasta ou para todo o vault (AES-256-GCM, Argon2id, troca de chaves híbrida pós-quântica ML-KEM-768 + X25519).</li>
+              <li data-i18n="features.b4">Aplicativos nativos para Android, Windows e macOS.</li>
+              <li data-i18n="features.b5">Mais agentes locais: Hermes Agent e OpenBot.</li>
+            </ul>
+          </article>
+
+          <article class="status-column">
+            <div class="status-column-head">
+              <span class="badge badge-later" data-i18n="features.laterPill">Depois</span>
+              <span class="status-meta" data-i18n="features.laterMeta">Após o beta</span>
+            </div>
+            <ul class="feature-list">
+              <li data-i18n="features.l1">Agentes remotos (ChatGPT, Claude.ai, Grok, Gemini app).</li>
+              <li data-i18n="features.l2">Destaques e anotações em PDF.</li>
+              <li data-i18n="features.l3">Visualização em grafo das conexões entre notas.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How it works with AI agents -->
+    <section id="agentes" class="page-section" aria-labelledby="agentes-titulo">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="agents.eyebrow">Arquitetura local</p>
+          <h2 id="agentes-titulo" class="section-title" data-i18n="agents.title">Como funciona com agentes de IA</h2>
+          <p class="section-lead" data-i18n="agents.lead">Os agentes se conectam ao Helix pelo protocolo aberto MCP na sua própria máquina. Você decide o que pode ser lido e acompanha o registro completo.</p>
+        </div>
+
+        <div class="diagram-panel">
+          <div class="flow-track" role="img" aria-label="Fluxo de acesso de agentes locais: Agente local envia consulta via MCP para o Helix, que verifica permissões somente leitura e grava no registro de auditoria antes de ler o seu vault." data-i18n-aria="agents.diagramAria">
+            <div class="flow-node">
+              <p class="flow-node-label" data-i18n="agents.n1Label">01 · Na sua máquina</p>
+              <p class="flow-node-title" data-i18n="agents.n1Title">Agente local</p>
+              <p class="flow-node-sub">Claude Code, Claude Desktop, Codex, OpenCode, Gemini CLI</p>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">
+              <svg class="helix-icon helix-icon--sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+            </div>
+
+            <div class="flow-node">
+              <p class="flow-node-label" data-i18n="agents.n2Label">02 · Protocolo</p>
+              <p class="flow-node-title">MCP</p>
+              <p class="flow-node-sub" data-i18n="agents.n2Sub">Model Context Protocol local</p>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">
+              <svg class="helix-icon helix-icon--sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+            </div>
+
+            <div class="flow-node flow-node--dark">
+              <p class="flow-node-label" data-i18n="agents.n3Label">03 · Controle</p>
+              <p class="flow-node-title">Helix</p>
+              <p class="flow-node-sub" data-i18n="agents.n3Sub">Permissões somente leitura + registro de auditoria</p>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">
+              <svg class="helix-icon helix-icon--sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+            </div>
+
+            <div class="flow-node">
+              <p class="flow-node-label" data-i18n="agents.n4Label">04 · Disco local</p>
+              <p class="flow-node-title" data-i18n="agents.n4Title">Seu vault</p>
+              <p class="flow-node-sub" data-i18n="agents.n4Sub">Pasta de arquivos Markdown</p>
+            </div>
+          </div>
+
+          <div class="guardrails-grid">
+            <div class="guardrail-box">
+              <h3>
+                <svg class="helix-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <span data-i18n="agents.g1Title">Permissão explícita</span>
+              </h3>
+              <p data-i18n="agents.g1Body">Todo agente começa em modo somente leitura. Pastas e notas marcadas como protegidas ficam invisíveis para qualquer agente.</p>
+            </div>
+
+            <div class="guardrail-box">
+              <h3>
+                <svg class="helix-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12"/><path d="M8 12h12"/><path d="M8 18h12"/><path d="M4 6h.01"/><path d="M4 12h.01"/><path d="M4 18h.01"/></svg>
+                <span data-i18n="agents.g2Title">Registro de auditoria</span>
+              </h3>
+              <p data-i18n="agents.g2Body">Cada leitura ou tentativa bloqueada é registrada localmente com horário, nome do agente e arquivo consultado.</p>
+            </div>
+          </div>
+
+          <div class="audit-preview" aria-label="Exemplo de registro de auditoria" data-i18n-aria="agents.logAria">
+            <div class="audit-line">
+              <span class="audit-time">14:02:18</span>
+              <span>claude-code</span>
+              <span>read</span>
+              <span>tese/capitulo-2-espaco-vivido.md</span>
+              <span class="audit-allow">allow</span>
+            </div>
+            <div class="audit-line">
+              <span class="audit-time">14:02:19</span>
+              <span>claude-code</span>
+              <span>read</span>
+              <span>privado/entrevistas-campo.md</span>
+              <span class="audit-deny">deny (protected)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Security and Privacy -->
+    <section id="seguranca" class="page-section" aria-labelledby="seguranca-titulo">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="security.eyebrow">Privado por desenho</p>
+          <h2 id="seguranca-titulo" class="section-title" data-i18n="security.title">Segurança e privacidade</h2>
+          <p class="section-lead" data-i18n="security.lead">Sem telemetria, sem formatos proprietários e com criptografia opcional para o que precisa permanecer sigiloso.</p>
+        </div>
+
+        <div class="security-card">
+          <ul class="security-grid">
+            <li>
+              <svg class="helix-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.5L19 8v12.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"/><path d="M14.5 3.5V8H19"/></svg>
+              <div>
+                <strong data-i18n="security.s1Title">Arquivos locais</strong>
+                <span data-i18n="security.s1Body">Suas notas vivem no seu computador. O aplicativo funciona completamente offline e não exige cadastro.</span>
+              </div>
+            </li>
+            <li>
+              <svg class="helix-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.1A10.5 10.5 0 0 1 12 5c5 0 9 4.5 10 7a11.7 11.7 0 0 1-2.4 3.4"/><path d="M6.2 6.2A11.7 11.7 0 0 0 2 12c1 2.5 5 7 10 7a9.7 9.7 0 0 0 4.3-1"/></svg>
+              <div>
+                <strong data-i18n="security.s2Title">Sem telemetria</strong>
+                <span data-i18n="security.s2Body">Nenhuma métrica de uso, nenhum rastreador e nenhum envio em segundo plano.</span>
+              </div>
+            </li>
+            <li>
+              <svg class="helix-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7z"/></svg>
+              <div>
+                <strong data-i18n="security.s3Title">Agentes somente leitura por padrão</strong>
+                <span data-i18n="security.s3Body">O acesso via MCP começa restrito à leitura, com notas protegidas bloqueadas e log local de auditoria.</span>
+              </div>
+            </li>
+            <li>
+              <svg class="helix-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <div>
+                <strong data-i18n="security.s4Title">Criptografia opcional (beta)</strong>
+                <span data-i18n="security.s4Body">Ative criptografia ponta a ponta apenas em pastas sensíveis ou no vault inteiro, mantendo o restante em Markdown aberto.</span>
+              </div>
+            </li>
+          </ul>
+
+          <details class="tech-details">
+            <summary data-i18n="security.techSummary">Detalhes técnicos</summary>
+            <div class="tech-details-body">
+              <p data-i18n="security.techBody">A criptografia opcional prevista para o beta usa cifragem autenticada <code>AES-256-GCM</code>, derivação de chave com <code>Argon2id</code> e troca de chaves híbrida pós-quântica <code>ML-KEM-768 + X25519</code>. O recurso pode ser aplicado por pasta ou ao vault completo.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Roadmap -->
+    <section id="roadmap" class="page-section" aria-labelledby="roadmap-titulo">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="roadmap.eyebrow">Cronograma</p>
+          <h2 id="roadmap-titulo" class="section-title" data-i18n="roadmap.title">Roadmap</h2>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="roadmap-step">
+            <p class="roadmap-date" data-i18n="roadmap.r1Date">20 dez 2026 (estimativa)</p>
+            <h3 data-i18n="roadmap.r1Title">Alpha · Arch Linux</h3>
+            <p data-i18n="roadmap.r1Body">Primeira compilação pública para desktop em Arch Linux, com Markdown, wikilinks, busca, escrita à mão, OCR, histórico de versões e MCP local.</p>
+          </article>
+
+          <article class="roadmap-step">
+            <p class="roadmap-date" data-i18n="roadmap.r2Date">Fev 2027 (estimativa)</p>
+            <h3 data-i18n="roadmap.r2Title">Beta v0.1.0</h3>
+            <p data-i18n="roadmap.r2Body">Compatibilidade direta do vault com Obsidian, gerenciador de referências (ABNT, APA, Chicago, Vancouver e Zotero), criptografia opcional e apps para Android, Windows e macOS.</p>
+          </article>
+
+          <article class="roadmap-step">
+            <p class="roadmap-date" data-i18n="roadmap.r3Date">Após o beta</p>
+            <h3 data-i18n="roadmap.r3Title">Depois</h3>
+            <p data-i18n="roadmap.r3Body">Agentes remotos (ChatGPT, Claude.ai, Grok e Gemini app), destaques em PDF e visualização em grafo.</p>
+          </article>
+        </div>
+
+        <p class="roadmap-note" data-i18n="roadmap.note">As datas acima são estimativas de um projeto independente e podem ser ajustadas conforme o desenvolvimento.</p>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section id="faq" class="page-section" aria-labelledby="faq-titulo">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="faq.eyebrow">Perguntas frequentes</p>
+          <h2 id="faq-titulo" class="section-title" data-i18n="faq.title">Dúvidas diretas</h2>
+        </div>
+
+        <div class="faq-list">
+          <!-- PLACEHOLDER: confirmar política de preço definitiva -->
+          <details class="faq-item">
+            <summary data-i18n="faq.q1">É gratuito?</summary>
+            <p class="faq-answer" data-i18n="faq.a1">A definir; o alpha é gratuito para testadores.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q2">Substitui o Obsidian?</summary>
+            <p class="faq-answer" data-i18n="faq.a2">Pode substituir para quem trabalha com escrita acadêmica, escrita à mão e referências, mas sem obrigar migração definitiva. No beta, o vault permanece em arquivos Markdown puros que o próprio Obsidian continua lendo.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q3">Funciona offline?</summary>
+            <p class="faq-answer" data-i18n="faq.a3">Sim. Edição, busca, wikilinks, escrita à mão, histórico de versões e provedores locais de OCR ou agentes locais funcionam sem conexão com a internet.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q4">Quais agentes funcionam?</summary>
+            <p class="faq-answer" data-i18n="faq.a4">No alpha, agentes locais via MCP: Claude Code, Claude Desktop, Codex, OpenCode e Gemini CLI. No beta entram Hermes Agent e OpenBot. Agentes remotos (ChatGPT, Claude.ai, Grok e Gemini app) ficam para depois do beta.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q5">Meus dados são enviados para algum lugar?</summary>
+            <p class="faq-answer" data-i18n="faq.a5">Não por padrão. O Helix não coleta telemetria nem sincroniza notas sem sua escolha. Os dados só saem da sua máquina se você configurar explicitamente um provedor em nuvem para OCR ou um agente remoto no futuro.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Signup -->
+    <section id="beta" class="page-section" aria-labelledby="beta-titulo">
+      <div class="container">
+        <div class="signup-card">
+          <p class="eyebrow" data-i18n="signup.eyebrow">Lista do beta</p>
+          <h2 id="beta-titulo" class="section-title" data-i18n="signup.title">Receba aviso quando os testes abrirem</h2>
+          <p class="section-lead" data-i18n="signup.lead">Deixe seu e-mail para acompanhar o alpha em Arch Linux e o beta v0.1.0.</p>
+
+          <!-- PLACEHOLDER: substituir action pela URL do seu provedor de formulário (ex.: Formspree, Buttondown) e remover data-placeholder-form -->
+          <form class="signup-form" action="#beta" method="post" data-placeholder-form="true">
+            <label class="sr-only" for="beta-email" data-i18n="signup.label">Endereço de e-mail</label>
+            <input class="signup-input" id="beta-email" name="email" type="email" required autocomplete="email" placeholder="voce@universidade.edu.br" data-i18n-placeholder="signup.placeholder">
+            <button class="btn btn-primary btn-lg" type="submit" data-i18n="signup.button">Quero testar o beta</button>
+          </form>
+
+          <p class="signup-privacy" data-i18n="signup.privacy">Seu e-mail será usado apenas para avisos sobre o beta.</p>
+          <p class="signup-status" role="status" aria-live="polite" id="signup-status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footer.project">Um projeto derossi.dev · 2026</p>
+      <div class="footer-links">
+        <a href="https://derossi.dev" rel="noopener">derossi.dev</a>
+        <!-- PLACEHOLDER: substituir pelo e-mail ou página de contato definitiva -->
+        <a href="mailto:contato@derossi.dev" data-i18n="footer.contact">Contato</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
