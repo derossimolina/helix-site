@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:; form-action 'self' https:; base-uri 'none';">
-  <title>Helix — Notas acadêmicas em Markdown, escrita à mão e agentes de IA locais</title>
-  <meta name="description" content="Helix é um aplicativo local-first de notas acadêmicas em arquivos Markdown que pertencem a você, com escrita à mão, referências e agentes de IA via MCP no seu computador.">
+  <title>Helix — Notas acadêmicas com agentes de IA sob o seu controle</title>
+  <meta name="description" content="Helix é um aplicativo local-first de notas acadêmicas para teses e artigos: suas notas ficam no seu computador, e cada agente de IA conectado via MCP tem só a permissão que você der, com cada acesso registrado.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://helix.derossi.dev/">
   <meta property="og:title" content="Helix — Notas acadêmicas que são suas">
-  <meta property="og:description" content="Markdown, escrita à mão, referências bibliográficas e agentes de IA locais via MCP. Em desenvolvimento por derossi.dev.">
+  <meta property="og:description" content="Notas acadêmicas no seu computador, com agentes de IA que só fazem o que você libera. Pré-venda da licença de fundador aberta.">
   <!-- PLACEHOLDER: substituir pela imagem Open Graph definitiva (1200x630) -->
   <meta property="og:image" content="https://helix.derossi.dev/og-placeholder.png">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -32,6 +32,7 @@
       </a>
 
       <nav class="main-nav" aria-label="Navegação principal" data-i18n-aria="nav.aria">
+        <a href="#fundador" data-i18n="nav.founder">Pré-venda</a>
         <a href="#principios" data-i18n="nav.principles">Princípios</a>
         <a href="#recursos" data-i18n="nav.features">Recursos</a>
         <a href="#agentes" data-i18n="nav.agents">Agentes</a>
@@ -54,21 +55,21 @@
         <div class="hero-copy">
           <div class="badge badge-active">
             <span class="status-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.badge">Alpha em 20/12/2026 · Arch Linux</span>
+            <span data-i18n="hero.badge">Pré-venda aberta · alpha em 20/12/2026 para Linux e Windows</span>
           </div>
 
           <p class="t-micro hero-kicker">Helix</p>
-          <h1 class="hero-title" data-i18n="hero.title">Notas acadêmicas que são suas: Markdown, escrita à mão e agentes de IA no seu computador.</h1>
-          <p class="hero-subline" data-i18n="hero.subline">Um caderno local-first para teses, artigos e notas de leitura. Seus textos ficam em arquivos Markdown no seu disco, sem conta obrigatória e sem aprisionamento. Cite Bachelard, 1957, p. 26 em ABNT com um atalho.</p>
+          <h1 class="hero-title" data-i18n="hero.title">Notas acadêmicas que são suas, com agentes de IA que só fazem o que você libera.</h1>
+          <p class="hero-subline" data-i18n="hero.subline">Um caderno local-first para teses, artigos e notas de leitura. Seus textos ficam no seu computador, sem conta obrigatória e sem telemetria. Cada agente de IA tem a permissão que você der, e cada acesso fica registrado.</p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="#beta" data-i18n="hero.ctaPrimary">Quero testar o beta</a>
+            <a class="btn btn-primary btn-lg" href="#fundador" data-i18n="hero.ctaPrimary">Garantir licença de fundador</a>
             <a class="btn btn-outline btn-lg" href="#roadmap" data-i18n="hero.ctaSecondary">Ver o roadmap</a>
           </div>
         </div>
 
         <figure class="mockup-figure">
-          <figcaption class="sr-only" data-i18n="mockup.alt">Ilustração da janela do aplicativo Helix: barra lateral escura com ícones à esquerda, lista de notas da tese e da biblioteca ao centro, e painel de leitura à direita exibindo a contagem de palavras da tese (48.210) e um trecho em fonte serifada com um wikilink sublinhado em verde-menta.</figcaption>
+          <figcaption class="sr-only" data-i18n="mockup.alt">Ilustração da janela do Helix: trilho escuro com ícones à esquerda, lista de notas da tese e das leituras ao centro e, à direita, o quadro de agentes conectados (Claude Code com leitura e escrita, Codex só com leitura, Gemini CLI bloqueado) acima de um trecho da nota com um wikilink em verde-menta e o aviso de que o Claude Code editou a nota, com Desfazer.</figcaption>
 
           <div class="shell shell--mockup" aria-hidden="true">
             <div class="rail">
@@ -114,19 +115,19 @@
                     <span class="list-item-title" data-i18n="mockup.note3">Capítulo 3 · Método</span>
                     <span class="note-count">7</span>
                   </li>
-                  <li class="list-item mockup-list-item is-pending">
-                    <span class="list-item-title" data-i18n="mockup.note4">Anotação manuscrita (pendente)</span>
-                    <span class="note-count">1</span>
+                  <li class="list-item mockup-list-item">
+                    <span class="list-item-title" data-i18n="mockup.note4">Plano de escrita</span>
+                    <span class="note-count">3</span>
                   </li>
                 </ul>
               </div>
 
               <div>
-                <p class="section-label" data-i18n="mockup.groupLibrary">Biblioteca</p>
+                <p class="section-label" data-i18n="mockup.groupLibrary">Leituras</p>
                 <ul class="item-list mockup-note-list">
                   <li class="list-item mockup-list-item">
-                    <span class="list-item-title">@bachelard1957</span>
-                    <span class="note-count">26</span>
+                    <span class="list-item-title" data-i18n="mockup.note5">Bachelard · A poética do espaço</span>
+                    <span class="note-count">9</span>
                   </li>
                 </ul>
               </div>
@@ -141,28 +142,81 @@
               </div>
 
               <div class="mockup-workspace">
-                <div class="card mockup-metric-card">
-                  <p class="t-micro" data-i18n="mockup.metricLabel">Palavras na tese</p>
-                  <div class="metric-row">
-                    <span class="t-numeral" data-i18n="mockup.metricNum">48.210</span>
-                    <span class="badge badge-active" data-i18n="mockup.metricDelta">↑ 1.204 hoje</span>
-                  </div>
+                <div class="card mockup-agents-card">
+                  <p class="t-micro" data-i18n="mockup.agentsLabel">Agentes conectados</p>
+                  <ul class="mockup-agent-list">
+                    <li><span>Claude Code</span><span class="badge badge-active" data-i18n="mockup.permWrite">Leitura e escrita</span></li>
+                    <li><span>Codex</span><span class="badge badge-neutral" data-i18n="mockup.permRead">Só leitura</span></li>
+                    <li><span>Gemini CLI</span><span class="badge badge-later" data-i18n="mockup.permBlocked">Bloqueado</span></li>
+                  </ul>
                 </div>
-
                 <div class="helix-prose mockup-prose">
                   <p>
-                    <span data-i18n="mockup.proseStart">A casa abriga o devaneio, como em </span><span class="helix-wikilink" data-i18n="mockup.wikilink">Capítulo 2 · Espaço vivido</span><span data-i18n="mockup.proseMid">. A leitura de </span><span class="helix-cite">[@bachelard1957, p. 26]</span><span data-i18n="mockup.proseEnd"> sustenta a passagem das anotações manuscritas para o texto final em ABNT.</span>
+                    <span data-i18n="mockup.proseStart">A casa abriga o devaneio, como em </span><span class="helix-wikilink" data-i18n="mockup.wikilink">Capítulo 2 · Espaço vivido</span><span data-i18n="mockup.proseMid">. A leitura de </span><span data-i18n="mockup.proseAuthor">Bachelard</span><span data-i18n="mockup.proseEnd"> sustenta a passagem das notas de leitura para o texto final.</span>
                   </p>
                 </div>
 
                 <div class="mockup-footer-bar">
-                  <span data-i18n="mockup.backlinks">4 backlinks · histórico de versões ativo</span>
-                  <span class="badge badge-active" data-i18n="mockup.mcpTag">MCP · somente leitura</span>
+                  <span data-i18n="mockup.backlinks">Claude Code editou há 2 min · versão anterior no histórico</span>
+                  <span class="badge badge-neutral" data-i18n="mockup.mcpTag">Desfazer</span>
                 </div>
               </div>
             </div>
           </div>
         </figure>
+      </div>
+    </section>
+
+    <!-- Pré-venda: licença de fundador -->
+    <section id="fundador" class="page-section founder" aria-labelledby="fundador-titulo">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="founder.eyebrow">Pré-venda até 14/02/2027</p>
+          <h2 id="fundador-titulo" class="section-title" data-i18n="founder.title">Licença de fundador</h2>
+          <p class="section-lead" data-i18n="founder.lead">Um pagamento, o Helix para sempre. Quem entra agora usa o alpha desde 20 de dezembro, recebe cada versão antes e ajuda a decidir o que vem depois.</p>
+        </div>
+
+        <div class="founder-grid">
+          <div class="founder-diffs">
+            <h3 class="founder-subtitle" data-i18n="founder.diffTitle">O que o Helix faz que outros apps de notas não fazem</h3>
+            <ul class="founder-diff-list">
+              <li><strong data-i18n="founder.d1Title">Cada agente com sua permissão</strong><span data-i18n="founder.d1Body">Bloqueado, só leitura ou leitura e escrita, agente por agente. Agentes novos só leem.</span></li>
+              <li><strong data-i18n="founder.d2Title">Registro de cada acesso</strong><span data-i18n="founder.d2Body">O que o agente pediu, em qual nota e se pôde. Fica no seu computador.</span></li>
+              <li><strong data-i18n="founder.d3Title">Desfazer o que a IA mudou</strong><span data-i18n="founder.d3Body">Antes de cada alteração de um agente, a versão anterior vai para o histórico, e você vê a mudança na hora, com Desfazer.</span></li>
+              <li><strong data-i18n="founder.d4Title">Notas não viram ordens</strong><span data-i18n="founder.d4Body">O texto das notas chega aos agentes como dado. Uma instrução escondida numa nota colada não comanda a IA.</span></li>
+              <li><strong data-i18n="founder.d5Title">Conectar em um clique</strong><span data-i18n="founder.d5Body">Claude Code, Claude Desktop, Codex, OpenCode e Gemini CLI, com prévia do que muda no arquivo e cópia de segurança.</span></li>
+              <li><strong data-i18n="founder.d6Title">Nada sai sem você</strong><span data-i18n="founder.d6Body">Sem conta, sem telemetria, funciona offline. A sincronização, quando chegar, é cifrada de ponta a ponta.</span></li>
+            </ul>
+          </div>
+
+          <aside class="founder-card" aria-labelledby="founder-price-label">
+            <div class="founder-open">
+              <p class="t-micro" id="founder-price-label" data-i18n="founder.priceLabel">Licença de fundador</p>
+              <p class="founder-price"><span class="t-numeral" data-i18n="founder.price">R$ 500</span><span class="founder-price-note" data-i18n="founder.priceNote">pagamento único</span></p>
+              <ul class="founder-includes">
+                <li data-i18n="founder.i1">O app em todas as versões futuras, em todos os sistemas</li>
+                <li data-i18n="founder.i2">Helix Sync sem mensalidade, com a cota do plano anual</li>
+                <li data-i18n="founder.i3">Acesso antecipado a cada nova versão</li>
+                <li data-i18n="founder.i4">Voto nas prioridades do roadmap</li>
+              </ul>
+              <p class="founder-later" data-i18n="founder.later">Depois da pré-venda: assinatura de R$ 14,99/mês ou R$ 120/ano.</p>
+              <p class="founder-subtitle founder-subtitle--small" data-i18n="founder.platformsTitle">O que você recebe e quando</p>
+              <ol class="founder-timeline">
+                <li data-i18n="founder.p1">20/12/2026: Linux (AppImage) e Windows (experimental)</li>
+                <li data-i18n="founder.p2">Janeiro de 2027: prévia do Android</li>
+                <li data-i18n="founder.p3">Até 14/02/2027: instalador do Windows, macOS, Android e Helix Sync, ou seu dinheiro de volta</li>
+              </ol>
+              <!-- PLACEHOLDER: trocar o href pelo Payment Link do Stripe (modo real) e remover data-placeholder-link -->
+              <a class="btn btn-primary btn-lg founder-cta" href="#fundador" data-placeholder-link="true" data-i18n="founder.cta">Garantir licença de fundador</a>
+              <p class="founder-status" role="status" aria-live="polite" id="founder-status"></p>
+              <p class="founder-fine"><span data-i18n="founder.fine">14 dias para desistir, com reembolso integral. Pagamento pelo Stripe, com nota fiscal. Impostos do seu país aparecem no checkout. Fora do Brasil, seu banco converte o valor.</span> <a href="./termos.html" data-href-pt="./termos.html" data-href-en="./terms.html" data-i18n="founder.terms">Termos de uso</a> · <a href="./reembolso.html" data-href-pt="./reembolso.html" data-href-en="./refunds.html" data-i18n="founder.refund">Política de reembolso</a></p>
+            </div>
+            <div class="founder-closed" hidden>
+              <p class="founder-subtitle" data-i18n="founder.closedTitle">A pré-venda terminou</p>
+              <p data-i18n="founder.closedBody">A licença de fundador foi vendida até 14/02/2027. Agora o Helix está disponível por assinatura: R$ 14,99/mês ou R$ 120/ano, com o app e o Helix Sync.</p>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -188,7 +242,7 @@
               <svg class="helix-icon" viewBox="0 0 24 24"><path d="M16.8 4.2a2.1 2.1 0 0 1 3 3L9.4 17.6 5 19l1.4-4.4Z"/><path d="m14.2 6.8 3 3"/><path d="M4.5 20.5h15"/></svg>
             </div>
             <h3 data-i18n="principles.p2Title">Escrita acadêmica</h3>
-            <p data-i18n="principles.p2Body">Feito para teses, artigos e fichamentos: links entre notas, referências, citações em ABNT e escrita à mão lado a lado.</p>
+            <p data-i18n="principles.p2Body">Feito para teses, artigos e fichamentos: links entre notas, grifos, histórico de cada versão e, na beta, escrita à mão lado a lado. Citações em ABNT chegam na v0.2.</p>
           </article>
 
           <article class="principle-card">
@@ -196,7 +250,7 @@
               <svg class="helix-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 9.5 11.2 12l-2.7 2.5"/><path d="M12.75 14.5h3"/></svg>
             </div>
             <h3 data-i18n="principles.p3Title">IA nos seus termos</h3>
-            <p data-i18n="principles.p3Body">Agentes rodam na sua máquina via MCP, em modo somente leitura por padrão, com cada acesso registrado e notas protegidas fora de alcance.</p>
+            <p data-i18n="principles.p3Body">Agentes rodam na sua máquina via MCP, só com leitura por padrão, com permissão por agente e cada acesso registrado.</p>
           </article>
         </div>
       </div>
@@ -215,16 +269,16 @@
           <article class="status-column status-column--alpha">
             <div class="status-column-head">
               <span class="badge badge-active" data-i18n="features.alphaPill">Disponível no alpha</span>
-              <span class="status-meta" data-i18n="features.alphaMeta">Dez 2026 · Arch Linux</span>
+              <span class="status-meta" data-i18n="features.alphaMeta">Dez 2026 · Linux e Windows</span>
             </div>
             <ul class="feature-list">
               <li data-i18n="features.a1">Notas em Markdown com <code>[[wikilinks]]</code> e backlinks.</li>
-              <li data-i18n="features.a2">Busca de texto completo em todo o vault.</li>
-              <li data-i18n="features.a3">Escrita à mão com caneta stylus (sensível à pressão), salva junto da nota.</li>
-              <li data-i18n="features.a4">Foto de página manuscrita para texto (OCR), com provedores locais ou em nuvem à sua escolha.</li>
-              <li data-i18n="features.a5">Histórico de versões para cada nota.</li>
-              <li data-i18n="features.a6">Agentes de IA no seu computador via MCP (Claude Code, Claude Desktop, Codex, OpenCode e Gemini CLI), somente leitura por padrão e com registro de cada acesso.</li>
-              <li data-i18n="features.a7">Aplicativo desktop para Arch Linux.</li>
+              <li data-i18n="features.a2">Busca de texto completo e paleta <code>Ctrl K</code> para notas, grifos e comandos.</li>
+              <li data-i18n="features.a3">Histórico de versões de cada nota, com restaurar e desfazer.</li>
+              <li data-i18n="features.a4">Agentes de IA no seu computador via MCP (Claude Code, Claude Desktop, Codex, OpenCode e Gemini CLI), conectados em um clique.</li>
+              <li data-i18n="features.a5">Permissão por agente (bloqueado, só leitura, leitura e escrita) e registro de cada acesso.</li>
+              <li data-i18n="features.a6">Notas entregues aos agentes como dado, não como instrução.</li>
+              <li data-i18n="features.a7">Aplicativo para Linux (AppImage) e Windows (experimental).</li>
             </ul>
           </article>
 
@@ -234,23 +288,23 @@
               <span class="status-meta" data-i18n="features.betaMeta">Fev 2027 · v0.1.0</span>
             </div>
             <ul class="feature-list">
-              <li data-i18n="features.b1">Seu vault em arquivos Markdown puros, legíveis diretamente pelo Obsidian.</li>
-              <li data-i18n="features.b2">Gerenciador de referências dentro do vault: adicione por DOI, ISBN, arXiv, PubMed ou BibTeX; cite com <code>[@citekey, p. 26]</code>; ABNT (padrão), APA, Chicago e Vancouver; importação do Zotero.</li>
-              <li data-i18n="features.b3">Criptografia ponta a ponta opcional por pasta ou para todo o vault (AES-256-GCM, Argon2id, troca de chaves híbrida pós-quântica ML-KEM-768 + X25519).</li>
-              <li data-i18n="features.b4">Aplicativos nativos para Android, Windows e macOS.</li>
-              <li data-i18n="features.b5">Mais agentes locais: Hermes Agent e OpenBot.</li>
+              <li data-i18n="features.b1">Helix Sync: sincronização cifrada de ponta a ponta entre seus aparelhos.</li>
+              <li data-i18n="features.b2">Android (prévia em janeiro), macOS e instalador do Windows.</li>
+              <li data-i18n="features.b3">Escrita à mão com caneta e transcrição (OCR) no motor que você escolher, inclusive local.</li>
+              <li data-i18n="features.b4">Seu vault em arquivos Markdown puros, legíveis diretamente pelo Obsidian.</li>
+              <li data-i18n="features.b5">Criptografia ponta a ponta opcional por pasta ou para todo o vault (AES-256-GCM, Argon2id, troca de chaves híbrida pós-quântica ML-KEM-768 + X25519).</li>
             </ul>
           </article>
 
           <article class="status-column">
             <div class="status-column-head">
               <span class="badge badge-later" data-i18n="features.laterPill">Depois</span>
-              <span class="status-meta" data-i18n="features.laterMeta">Após o beta</span>
+              <span class="status-meta" data-i18n="features.laterMeta">Após o beta · v0.2</span>
             </div>
             <ul class="feature-list">
-              <li data-i18n="features.l1">Agentes remotos (ChatGPT, Claude.ai, Grok, Gemini app).</li>
-              <li data-i18n="features.l2">Destaques e anotações em PDF.</li>
-              <li data-i18n="features.l3">Visualização em grafo das conexões entre notas.</li>
+              <li data-i18n="features.l1">Gerenciador de referências: DOI, ISBN, arXiv, PubMed e BibTeX; citações em ABNT, APA, Chicago e Vancouver; importação do Zotero.</li>
+              <li data-i18n="features.l2">Agentes remotos (ChatGPT, Claude.ai, Grok, Gemini app) e mais agentes locais (Hermes Agent, OpenBot).</li>
+              <li data-i18n="features.l3">Destaques em PDF e visualização em grafo das conexões entre notas.</li>
             </ul>
           </article>
         </div>
@@ -291,7 +345,7 @@
             <div class="flow-node flow-node--dark">
               <p class="flow-node-label" data-i18n="agents.n3Label">03 · Controle</p>
               <p class="flow-node-title">Helix</p>
-              <p class="flow-node-sub" data-i18n="agents.n3Sub">Permissões somente leitura + registro de auditoria</p>
+              <p class="flow-node-sub" data-i18n="agents.n3Sub">Permissão por agente + registro de acessos</p>
             </div>
 
             <div class="flow-arrow" aria-hidden="true">
@@ -311,7 +365,7 @@
                 <svg class="helix-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
                 <span data-i18n="agents.g1Title">Permissão explícita</span>
               </h3>
-              <p data-i18n="agents.g1Body">Todo agente começa em modo somente leitura. Pastas e notas marcadas como protegidas ficam invisíveis para qualquer agente.</p>
+              <p data-i18n="agents.g1Body">Todo agente novo começa só com leitura. Você libera a escrita, ou bloqueia, agente por agente.</p>
             </div>
 
             <div class="guardrail-box">
@@ -333,10 +387,10 @@
             </div>
             <div class="audit-line">
               <span class="audit-time">14:02:19</span>
-              <span>claude-code</span>
-              <span>read</span>
-              <span>privado/entrevistas-campo.md</span>
-              <span class="audit-deny">deny (protected)</span>
+              <span>codex</span>
+              <span>write</span>
+              <span>tese/capitulo-2-espaco-vivido.md</span>
+              <span class="audit-deny">deny (read-only)</span>
             </div>
           </div>
         </div>
@@ -371,8 +425,8 @@
             <li>
               <svg class="helix-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7z"/></svg>
               <div>
-                <strong data-i18n="security.s3Title">Agentes somente leitura por padrão</strong>
-                <span data-i18n="security.s3Body">O acesso via MCP começa restrito à leitura, com notas protegidas bloqueadas e log local de auditoria.</span>
+                <strong data-i18n="security.s3Title">Agentes só leem por padrão</strong>
+                <span data-i18n="security.s3Body">O acesso via MCP começa restrito à leitura, com permissão por agente e registro local de cada acesso.</span>
               </div>
             </li>
             <li>
@@ -404,25 +458,25 @@
 
         <div class="roadmap-grid">
           <article class="roadmap-step">
-            <p class="roadmap-date" data-i18n="roadmap.r1Date">20 dez 2026 (estimativa)</p>
-            <h3 data-i18n="roadmap.r1Title">Alpha · Arch Linux</h3>
-            <p data-i18n="roadmap.r1Body">Primeira compilação pública para desktop em Arch Linux, com Markdown, wikilinks, busca, escrita à mão, OCR, histórico de versões e MCP local.</p>
+            <p class="roadmap-date" data-i18n="roadmap.r1Date">20 dez 2026</p>
+            <h3 data-i18n="roadmap.r1Title">Alpha · Linux e Windows</h3>
+            <p data-i18n="roadmap.r1Body">Notas em Markdown, wikilinks, busca, histórico de versões e agentes de IA locais com permissão por agente e registro de acessos. Abre a pré-venda da licença de fundador.</p>
           </article>
 
           <article class="roadmap-step">
             <p class="roadmap-date" data-i18n="roadmap.r2Date">Fev 2027 (estimativa)</p>
             <h3 data-i18n="roadmap.r2Title">Beta v0.1.0</h3>
-            <p data-i18n="roadmap.r2Body">Compatibilidade direta do vault com Obsidian, gerenciador de referências (ABNT, APA, Chicago, Vancouver e Zotero), criptografia opcional e apps para Android, Windows e macOS.</p>
+            <p data-i18n="roadmap.r2Body">Helix Sync cifrado de ponta a ponta, Android (com prévia em janeiro), macOS e instalador do Windows, escrita à mão com OCR, vault compatível com o Obsidian e criptografia opcional. Abre a assinatura.</p>
           </article>
 
           <article class="roadmap-step">
             <p class="roadmap-date" data-i18n="roadmap.r3Date">Após o beta</p>
-            <h3 data-i18n="roadmap.r3Title">Depois</h3>
-            <p data-i18n="roadmap.r3Body">Agentes remotos (ChatGPT, Claude.ai, Grok e Gemini app), destaques em PDF e visualização em grafo.</p>
+            <h3 data-i18n="roadmap.r3Title">Depois · v0.2</h3>
+            <p data-i18n="roadmap.r3Body">Gerenciador de referências (ABNT, APA, Chicago, Vancouver e Zotero), agentes remotos, destaques em PDF e visualização em grafo.</p>
           </article>
         </div>
 
-        <p class="roadmap-note" data-i18n="roadmap.note">As datas acima são estimativas de um projeto independente e podem ser ajustadas conforme o desenvolvimento.</p>
+        <p class="roadmap-note" data-i18n="roadmap.note">As datas são estimativas de um projeto independente e podem mudar. O que a licença de fundador garante, com reembolso, está nos termos de uso.</p>
       </div>
     </section>
 
@@ -435,30 +489,38 @@
         </div>
 
         <div class="faq-list">
-          <!-- PLACEHOLDER: confirmar política de preço definitiva -->
-          <details class="faq-item">
-            <summary data-i18n="faq.q1">É gratuito?</summary>
-            <p class="faq-answer" data-i18n="faq.a1">A definir; o alpha é gratuito para testadores.</p>
+                    <details class="faq-item">
+            <summary data-i18n="faq.q1">Quanto custa?</summary>
+            <p class="faq-answer" data-i18n="faq.a1">Na pré-venda, a licença de fundador custa R$ 500, em pagamento único, e inclui o app e o Helix Sync para sempre. Depois da pré-venda, o Helix terá assinatura de R$ 14,99 por mês ou R$ 120 por ano. Você tem 14 dias para desistir e receber tudo de volta.</p>
           </details>
 
           <details class="faq-item">
             <summary data-i18n="faq.q2">Substitui o Obsidian?</summary>
-            <p class="faq-answer" data-i18n="faq.a2">Pode substituir para quem trabalha com escrita acadêmica, escrita à mão e referências, mas sem obrigar migração definitiva. No beta, o vault permanece em arquivos Markdown puros que o próprio Obsidian continua lendo.</p>
+            <p class="faq-answer" data-i18n="faq.a2">Pode substituir para quem quer notas acadêmicas com agentes de IA sob controle, sem obrigar migração definitiva. Na beta, o vault fica em arquivos Markdown puros que o próprio Obsidian continua lendo.</p>
           </details>
 
           <details class="faq-item">
             <summary data-i18n="faq.q3">Funciona offline?</summary>
-            <p class="faq-answer" data-i18n="faq.a3">Sim. Edição, busca, wikilinks, escrita à mão, histórico de versões e provedores locais de OCR ou agentes locais funcionam sem conexão com a internet.</p>
+            <p class="faq-answer" data-i18n="faq.a3">Sim. Edição, busca, wikilinks, histórico de versões e agentes locais funcionam sem conexão com a internet.</p>
           </details>
 
           <details class="faq-item">
             <summary data-i18n="faq.q4">Quais agentes funcionam?</summary>
-            <p class="faq-answer" data-i18n="faq.a4">No alpha, agentes locais via MCP: Claude Code, Claude Desktop, Codex, OpenCode e Gemini CLI. No beta entram Hermes Agent e OpenBot. Agentes remotos (ChatGPT, Claude.ai, Grok e Gemini app) ficam para depois do beta.</p>
+            <p class="faq-answer" data-i18n="faq.a4">No alpha, agentes locais via MCP: Claude Code, Claude Desktop, Codex, OpenCode e Gemini CLI. Hermes Agent, OpenBot e agentes remotos (ChatGPT, Claude.ai, Grok e Gemini app) ficam para depois do beta.</p>
           </details>
 
           <details class="faq-item">
             <summary data-i18n="faq.q5">Meus dados são enviados para algum lugar?</summary>
             <p class="faq-answer" data-i18n="faq.a5">Não por padrão. O Helix não coleta telemetria nem sincroniza notas sem sua escolha. Os dados só saem da sua máquina se você configurar explicitamente um provedor em nuvem para OCR ou um agente remoto no futuro.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q6">Em quais sistemas funciona?</summary>
+            <p class="faq-answer" data-i18n="faq.a6">Desde 20/12/2026, em Linux (AppImage) e Windows. A versão para Windows do alpha é experimental e não tem assinatura digital, então o Windows mostra um aviso na primeira vez que você a abre. A prévia do Android sai em janeiro de 2027; o instalador do Windows, o macOS e o Android ficam prontos até 14/02/2027.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q7">E se uma versão prometida não sair?</summary>
+            <p class="faq-answer" data-i18n="faq.a7">Se o instalador do Windows, o macOS ou o Android não estiverem disponíveis até 14/02/2027, quem comprou a licença de fundador pode pedir o reembolso integral até 16/03/2027. Fora isso, você tem 14 dias para desistir de qualquer compra.</p>
           </details>
         </div>
       </div>
@@ -468,18 +530,18 @@
     <section id="beta" class="page-section" aria-labelledby="beta-titulo">
       <div class="container">
         <div class="signup-card">
-          <p class="eyebrow" data-i18n="signup.eyebrow">Lista do beta</p>
-          <h2 id="beta-titulo" class="section-title" data-i18n="signup.title">Receba aviso quando os testes abrirem</h2>
-          <p class="section-lead" data-i18n="signup.lead">Deixe seu e-mail para acompanhar o alpha em Arch Linux e o beta v0.1.0.</p>
+          <p class="eyebrow" data-i18n="signup.eyebrow">Lista de avisos</p>
+          <h2 id="beta-titulo" class="section-title" data-i18n="signup.title">Prefere esperar? Receba os avisos</h2>
+          <p class="section-lead" data-i18n="signup.lead">Deixe seu e-mail para saber do alpha, da prévia do Android e do beta.</p>
 
-          <!-- PLACEHOLDER: substituir action pela URL do seu provedor de formulário (ex.: Formspree, Buttondown) e remover data-placeholder-form -->
+          <!-- PLACEHOLDER (Buttondown): trocar action por https://buttondown.com/api/emails/embed-subscribe/SEU-USUARIO e remover data-placeholder-form. Desligar o rastreamento de aberturas e cliques no Buttondown (a política de privacidade promete). -->
           <form class="signup-form" action="#beta" method="post" data-placeholder-form="true">
             <label class="sr-only" for="beta-email" data-i18n="signup.label">Endereço de e-mail</label>
             <input class="signup-input" id="beta-email" name="email" type="email" required autocomplete="email" placeholder="voce@universidade.edu.br" data-i18n-placeholder="signup.placeholder">
-            <button class="btn btn-primary btn-lg" type="submit" data-i18n="signup.button">Quero testar o beta</button>
+            <button class="btn btn-primary btn-lg" type="submit" data-i18n="signup.button">Quero receber os avisos</button>
           </form>
 
-          <p class="signup-privacy" data-i18n="signup.privacy">Seu e-mail será usado apenas para avisos sobre o beta.</p>
+          <p class="signup-privacy" data-i18n="signup.privacy">Usamos seu e-mail só para avisos sobre testes, lançamentos e a pré-venda do Helix. Você confirma a inscrição por e-mail e sai quando quiser, pelo link em cada aviso. A lista fica no Buttondown.</p>
           <p class="signup-status" role="status" aria-live="polite" id="signup-status"></p>
         </div>
       </div>
@@ -492,10 +554,18 @@
       <p data-i18n="footer.project">Um projeto derossi.dev · 2026</p>
       <div class="footer-links">
         <a href="https://derossi.dev" rel="noopener">derossi.dev</a>
-        <!-- PLACEHOLDER: substituir pelo e-mail ou página de contato definitiva -->
+        <a href="./termos.html" data-href-pt="./termos.html" data-href-en="./terms.html" data-i18n="footer.terms">Termos de uso</a>
+        <a href="./privacidade.html" data-href-pt="./privacidade.html" data-href-en="./privacy.html" data-i18n="footer.privacy">Privacidade</a>
+        <a href="./reembolso.html" data-href-pt="./reembolso.html" data-href-en="./refunds.html" data-i18n="footer.refund">Reembolso</a>
         <a href="mailto:contato@derossi.dev" data-i18n="footer.contact">Contato</a>
       </div>
     </div>
   </footer>
+
+  <!-- Aviso de privacidade: o site não usa cookies. Escondido sem JavaScript (não há o que avisar). -->
+  <aside class="privacy-notice" id="privacy-notice" aria-label="Aviso de privacidade" data-i18n-aria="notice.aria" hidden>
+    <p><span data-i18n="notice.text">Este site não usa cookies nem rastreamento.</span> <a href="./privacidade.html" data-href-pt="./privacidade.html" data-href-en="./privacy.html" data-i18n="notice.link">Privacidade</a></p>
+    <button class="btn btn-secondary btn-xs" type="button" id="privacy-notice-close" data-i18n="notice.close">Fechar</button>
+  </aside>
 </body>
 </html>

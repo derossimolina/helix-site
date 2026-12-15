@@ -1096,3 +1096,357 @@ code {
   color: var(--color-text);
   text-decoration: underline;
 }
+
+/* ==========================================================================
+   Páginas legais (termos.html, privacidade.html, reembolso.html)
+   ========================================================================== */
+
+.legal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.legal-nav a[aria-current="page"] {
+  color: var(--color-text);
+}
+
+.legal {
+  max-width: 76ch;
+  padding-top: clamp(32px, 5vw, 64px);
+  padding-bottom: var(--section-gap);
+}
+
+.legal-title {
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin: 0 0 var(--space-2);
+}
+
+.legal-meta {
+  margin: 0 0 var(--space-6);
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+.legal h2 {
+  margin: var(--space-12) 0 var(--space-3);
+  font-size: var(--text-title);
+  line-height: var(--leading-title);
+  font-weight: var(--weight-semibold);
+}
+
+.legal p:not(.eyebrow):not(.legal-meta),
+.legal li {
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.legal h3 {
+  margin: var(--space-6) 0 var(--space-2);
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+}
+
+.legal .legal-data h3 {
+  margin: 0 0 var(--space-3);
+}
+
+.legal p:not(.eyebrow) {
+  margin: 0 0 var(--space-4);
+}
+
+.legal ul,
+.legal ol {
+  margin: 0 0 var(--space-4);
+  padding-left: var(--space-6);
+}
+
+.legal li + li {
+  margin-top: var(--space-2);
+}
+
+.legal a {
+  color: var(--color-accent-text);
+}
+
+/* Campos ainda não preenchidos: visíveis de propósito até a publicação. */
+.ph {
+  padding: 0 4px;
+  border-radius: var(--radius-sm);
+  background: var(--color-warn-bg);
+  color: var(--color-warn-text);
+  font-family: var(--font-ui);
+  font-size: 0.9em;
+}
+
+.legal-data {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.legal-data h3 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+}
+
+.legal-data dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+}
+
+.legal-data dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.legal-data dd {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@media (min-width: 640px) {
+  .legal-data dl {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+  }
+  .legal-data dt {
+    padding-top: 3px;
+  }
+}
+
+/* ==========================================================================
+   Pré-venda · licença de fundador
+   ========================================================================== */
+
+.founder-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .founder-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr);
+    gap: var(--space-8);
+  }
+}
+
+.founder-subtitle {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-title);
+  line-height: var(--leading-title);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.founder-subtitle--small {
+  margin: var(--space-6) 0 var(--space-3);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.founder-diff-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .founder-diff-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.founder-diff-list li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.founder-diff-list strong {
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.founder-diff-list span {
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: var(--color-text-muted);
+}
+
+.founder-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: clamp(var(--space-5), 3vw, var(--space-8));
+  box-shadow: var(--shadow-strong);
+}
+
+@media (min-width: 900px) {
+  .founder-card {
+    position: sticky;
+    top: 88px;
+  }
+}
+
+.founder-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin: var(--space-2) 0 var(--space-5);
+}
+
+.founder-price-note {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+.founder-includes,
+.founder-timeline {
+  margin: 0;
+  padding-left: var(--space-5);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.founder-includes li + li,
+.founder-timeline li + li {
+  margin-top: var(--space-2);
+}
+
+.founder-timeline {
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: var(--color-text-muted);
+}
+
+.founder-later {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+.founder-cta {
+  width: 100%;
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+
+.founder-status:empty {
+  display: none;
+}
+
+.founder-status {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-small);
+  color: var(--color-warn-text);
+}
+
+.founder-fine {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: var(--color-text-muted);
+}
+
+.founder-fine a {
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Aviso de privacidade (o site não usa cookies)
+   ========================================================================== */
+
+.privacy-notice {
+  position: fixed;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: min(420px, calc(100vw - 2 * var(--space-3)));
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.privacy-notice[hidden] {
+  display: none;
+}
+
+.privacy-notice p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.privacy-notice a {
+  color: var(--color-text);
+}
+
+.privacy-notice .btn {
+  flex: none;
+}
+
+/* Enquanto o aviso está aberto, o fim da página não fica escondido atrás dele. */
+body.has-privacy-notice {
+  padding-bottom: 88px;
+}
+
+/* Pré-venda encerrada: some o convite e fica só o aviso com os preços da assinatura. */
+.founder.is-closed .section-header .eyebrow,
+.founder.is-closed .section-header .section-lead {
+  display: none;
+}
+
+/* Hero: quadro de agentes conectados no lugar da contagem de palavras. */
+.mockup-agents-card {
+  box-shadow: var(--shadow);
+}
+
+.mockup-agent-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+}
+
+.mockup-agent-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.mockup-agent-list .badge {
+  margin: 0;
+}
