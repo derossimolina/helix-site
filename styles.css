@@ -1424,3 +1424,29 @@ body.has-privacy-notice {
 .founder.is-closed .section-header .section-lead {
   display: none;
 }
+
+/* Hero: quadro de agentes conectados no lugar da contagem de palavras. */
+.mockup-agents-card {
+  box-shadow: var(--shadow);
+}
+
+.mockup-agent-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+}
+
+.mockup-agent-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.mockup-agent-list .badge {
+  margin: 0;
+}

@@ -69,7 +69,7 @@
         </div>
 
         <figure class="mockup-figure">
-          <figcaption class="sr-only" data-i18n="mockup.alt">Ilustração da janela do aplicativo Helix: barra lateral escura com ícones à esquerda, lista de notas da tese e da biblioteca ao centro, e painel de leitura à direita exibindo a contagem de palavras da tese (48.210) e um trecho em fonte serifada com um wikilink sublinhado em verde-menta.</figcaption>
+          <figcaption class="sr-only" data-i18n="mockup.alt">Ilustração da janela do Helix: trilho escuro com ícones à esquerda, lista de notas da tese e das leituras ao centro e, à direita, o quadro de agentes conectados (Claude Code com leitura e escrita, Codex só com leitura, Gemini CLI bloqueado) acima de um trecho da nota com um wikilink em verde-menta e o aviso de que o Claude Code editou a nota, com Desfazer.</figcaption>
 
           <div class="shell shell--mockup" aria-hidden="true">
             <div class="rail">
@@ -115,19 +115,19 @@
                     <span class="list-item-title" data-i18n="mockup.note3">Capítulo 3 · Método</span>
                     <span class="note-count">7</span>
                   </li>
-                  <li class="list-item mockup-list-item is-pending">
-                    <span class="list-item-title" data-i18n="mockup.note4">Anotação manuscrita (pendente)</span>
-                    <span class="note-count">1</span>
+                  <li class="list-item mockup-list-item">
+                    <span class="list-item-title" data-i18n="mockup.note4">Plano de escrita</span>
+                    <span class="note-count">3</span>
                   </li>
                 </ul>
               </div>
 
               <div>
-                <p class="section-label" data-i18n="mockup.groupLibrary">Biblioteca</p>
+                <p class="section-label" data-i18n="mockup.groupLibrary">Leituras</p>
                 <ul class="item-list mockup-note-list">
                   <li class="list-item mockup-list-item">
-                    <span class="list-item-title">@bachelard1957</span>
-                    <span class="note-count">26</span>
+                    <span class="list-item-title" data-i18n="mockup.note5">Bachelard · A poética do espaço</span>
+                    <span class="note-count">9</span>
                   </li>
                 </ul>
               </div>
@@ -142,23 +142,23 @@
               </div>
 
               <div class="mockup-workspace">
-                <div class="card mockup-metric-card">
-                  <p class="t-micro" data-i18n="mockup.metricLabel">Palavras na tese</p>
-                  <div class="metric-row">
-                    <span class="t-numeral" data-i18n="mockup.metricNum">48.210</span>
-                    <span class="badge badge-active" data-i18n="mockup.metricDelta">↑ 1.204 hoje</span>
-                  </div>
+                <div class="card mockup-agents-card">
+                  <p class="t-micro" data-i18n="mockup.agentsLabel">Agentes conectados</p>
+                  <ul class="mockup-agent-list">
+                    <li><span>Claude Code</span><span class="badge badge-active" data-i18n="mockup.permWrite">Leitura e escrita</span></li>
+                    <li><span>Codex</span><span class="badge badge-neutral" data-i18n="mockup.permRead">Só leitura</span></li>
+                    <li><span>Gemini CLI</span><span class="badge badge-later" data-i18n="mockup.permBlocked">Bloqueado</span></li>
+                  </ul>
                 </div>
-
                 <div class="helix-prose mockup-prose">
                   <p>
-                    <span data-i18n="mockup.proseStart">A casa abriga o devaneio, como em </span><span class="helix-wikilink" data-i18n="mockup.wikilink">Capítulo 2 · Espaço vivido</span><span data-i18n="mockup.proseMid">. A leitura de </span><span class="helix-cite">[@bachelard1957, p. 26]</span><span data-i18n="mockup.proseEnd"> sustenta a passagem das anotações manuscritas para o texto final em ABNT.</span>
+                    <span data-i18n="mockup.proseStart">A casa abriga o devaneio, como em </span><span class="helix-wikilink" data-i18n="mockup.wikilink">Capítulo 2 · Espaço vivido</span><span data-i18n="mockup.proseMid">. A leitura de </span><span data-i18n="mockup.proseAuthor">Bachelard</span><span data-i18n="mockup.proseEnd"> sustenta a passagem das notas de leitura para o texto final.</span>
                   </p>
                 </div>
 
                 <div class="mockup-footer-bar">
-                  <span data-i18n="mockup.backlinks">4 backlinks · histórico de versões ativo</span>
-                  <span class="badge badge-active" data-i18n="mockup.mcpTag">MCP · somente leitura</span>
+                  <span data-i18n="mockup.backlinks">Claude Code editou há 2 min · versão anterior no histórico</span>
+                  <span class="badge badge-neutral" data-i18n="mockup.mcpTag">Desfazer</span>
                 </div>
               </div>
             </div>
@@ -387,10 +387,10 @@
             </div>
             <div class="audit-line">
               <span class="audit-time">14:02:19</span>
-              <span>claude-code</span>
-              <span>read</span>
-              <span>privado/entrevistas-campo.md</span>
-              <span class="audit-deny">deny (protected)</span>
+              <span>codex</span>
+              <span>write</span>
+              <span>tese/capitulo-2-espaco-vivido.md</span>
+              <span class="audit-deny">deny (read-only)</span>
             </div>
           </div>
         </div>
@@ -534,14 +534,14 @@
           <h2 id="beta-titulo" class="section-title" data-i18n="signup.title">Prefere esperar? Receba os avisos</h2>
           <p class="section-lead" data-i18n="signup.lead">Deixe seu e-mail para saber do alpha, da prévia do Android e do beta.</p>
 
-          <!-- PLACEHOLDER: substituir action pela URL do seu provedor de formulário (ex.: Formspree, Buttondown) e remover data-placeholder-form -->
+          <!-- PLACEHOLDER (Buttondown): trocar action por https://buttondown.com/api/emails/embed-subscribe/SEU-USUARIO e remover data-placeholder-form. Desligar o rastreamento de aberturas e cliques no Buttondown (a política de privacidade promete). -->
           <form class="signup-form" action="#beta" method="post" data-placeholder-form="true">
             <label class="sr-only" for="beta-email" data-i18n="signup.label">Endereço de e-mail</label>
             <input class="signup-input" id="beta-email" name="email" type="email" required autocomplete="email" placeholder="voce@universidade.edu.br" data-i18n-placeholder="signup.placeholder">
             <button class="btn btn-primary btn-lg" type="submit" data-i18n="signup.button">Quero receber os avisos</button>
           </form>
 
-          <p class="signup-privacy" data-i18n="signup.privacy">Usamos seu e-mail só para avisos sobre testes, lançamentos e a pré-venda do Helix. Você sai da lista quando quiser, por um link em cada e-mail.</p>
+          <p class="signup-privacy" data-i18n="signup.privacy">Usamos seu e-mail só para avisos sobre testes, lançamentos e a pré-venda do Helix. Você confirma a inscrição por e-mail e sai quando quiser, pelo link em cada aviso. A lista fica no Buttondown.</p>
           <p class="signup-status" role="status" aria-live="polite" id="signup-status"></p>
         </div>
       </div>
